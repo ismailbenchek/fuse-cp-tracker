@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-share>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Counterparty tracker</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="static/vendor/radix-colors.css">
+<link rel="stylesheet" href="static/style.css">
+<script>
+  // Before first paint, so the page never flashes the wrong theme.
+  document.documentElement.classList.toggle("dark",
+    (localStorage.getItem("week.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark");
+</script>
+</head>
+<body class="view-trading">
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <span id="dateLabel"></span>
+  </div>
+  <div class="seg" id="viewSeg">
+    <button data-view="trading" class="on">Trading</button>
+    <button data-view="outreach">Outreach</button>
+  </div>
+  <div class="tools">
+    <button id="themeToggle" class="ghost" aria-label="switch between light and dark"></button>
+  </div>
+</header>
+
+<main>
+    <section id="viewTrading" class="view hidden">
+    <div class="trefresh" id="tRefresh"></div>
+    <div class="tstats" id="tStats"></div>
+    <details class="tmore" id="tMore">
+    <summary id="tMoreSummary"></summary>
+    <div class="panel tpipe">
+      <div class="col-head"><h2>Onboarding pipeline</h2><span class="muted" id="tPipeMeta"></span></div>
+      <div class="pipe" id="tPipe"></div>
+    </div>
+    <div class="trow">
+      <div class="panel">
+        <div class="col-head"><h2>Trading meetings · next 7 days</h2><span class="muted" id="tMeetMeta"></span></div>
+        <ol class="tmeet" id="tMeetings"></ol>
+      </div>
+      <div class="panel">
+        <div class="col-head"><h2>Outreach</h2><span class="muted" id="tOutMeta"></span></div>
+        <div id="tOutreach"></div>
+      </div>
+    </div>
+    </details>
+    <div class="tfilter" id="tFilter"></div>
+    <div class="tboard">
+      <div class="tcards" id="tCards"></div>
+      <aside class="tpane" id="tPane"></aside>
+    </div>
+    <div class="pboard hidden" id="pBoard"></div>
+    <div class="scrim" id="pScrim"></div>
+    <div class="drawer" id="pDrawer" role="dialog" aria-label="counterparty record"></div>
+  </section>
+
+    <section id="viewOutreach" class="view hidden">
+    <div class="tstats" id="oStats"></div>
+    <div class="otools">
+      <div class="tfilter" id="oFilter"></div>
+      <select id="oCompany" title="filter by company"></select>
+      <span class="grow"></span>
+      
+    </div>
+    <div class="tboard">
+      <div class="tcards" id="oCards"></div>
+      <aside class="tpane" id="oFind">
+        <div class="pane-sec">
+          <div class="col-head"><h2>No one found yet</h2><span class="muted" id="oFindMeta"></span></div>
+          <div class="ofind-tools">
+            <input id="oFindSearch" type="search" placeholder="filter companies" autocomplete="off">
+            <div class="seg" id="oFindPri" role="group" aria-label="Priority"></div>
+          </div>
+          <ul class="ofind" id="oFindList"></ul>
+        </div>
+      </aside>
+    </div>
+    <details class="panel ocomp" id="oCompanies">
+      <summary><h2>Target companies</h2><span class="muted" id="oCompMeta"></span></summary>
+      <table><thead><tr><th>#</th><th>Company</th><th>Priority</th><th>Type</th><th>People</th><th>Why</th></tr></thead><tbody id="oCompRows"></tbody></table>
+    </details>
+  </section>
+</main>
+
+<script src="static/share.js"></script>
+</body>
+</html>
